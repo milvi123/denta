@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf5f3">
+<title>Личный кабинет — Дента</title>
+<style>* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+:root {
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+  color: #173c3b;
+  background: #f7faf9;
+  --ink: #173c3b;
+  --muted: #446362;
+  --green: #086a5f;
+  --line: #cfe0dc;
+  --pale: #e8f3f0;
+}
+
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: inherit; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #197d9b; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.header { background: #fff; border-bottom: 1px solid var(--line); }
+.top { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; gap: 9px; align-items: center; color: var(--green); font-size: 1.4rem; font-weight: 750; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 27px; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 550; }
+nav a:hover, nav a[aria-current="page"] { color: var(--green); text-decoration: underline; text-underline-offset: 6px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 20px; border: 1px solid var(--green); border-radius: 9px; background: var(--green); color: white; font-weight: 650; text-decoration: none; cursor: pointer; }
+.button:hover { background: #054f47; border-color: #054f47; }
+.button.outline { background: transparent; color: var(--green); border-color: #a4c7bf; }
+.button.outline:hover { background: #dcedea; border-color: var(--green); }
+.button.small { min-height: 42px; padding: 8px 14px; font-size: .92rem; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 22px; background: var(--pale); margin-top: 37px; min-height: 430px; }
+.hero-copy { padding: clamp(32px, 5vw, 65px); align-self: center; }
+.hero-photo { width: 100%; height: 100%; min-height: 365px; display: block; object-fit: cover; background: #c2dcd6; }
+.eyebrow { color: var(--green); font-weight: 750; font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 16px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 20px; font-size: clamp(2.5rem, 5.2vw, 4.65rem); line-height: 1.04; letter-spacing: -.055em; overflow-wrap: anywhere; }
+h1 em { display: block; color: var(--green); font-style: normal; }
+h2 { font-size: clamp(1.65rem, 3.4vw, 2.45rem); line-height: 1.13; letter-spacing: -.036em; margin-bottom: 10px; }
+h3 { font-size: 1.24rem; margin-bottom: 7px; }
+.intro { max-width: 39rem; color: var(--muted); font-size: 1.12rem; margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.section { margin-block: 42px 58px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.subtle { color: var(--green); font-weight: 650; text-underline-offset: 4px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cards.contacts { grid-template-columns: repeat(2, 1fr); max-width: 750px; }
+.card { padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.card p, .banner p { color: var(--muted); margin: 0; }
+.icon { display: grid; place-items: center; width: 42px; height: 42px; background: var(--pale); font-size: 1.55rem; color: var(--green); border-radius: 10px; margin-bottom: 15px; }
+.inner { padding-block: 58px 25px; }
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 27px; border-radius: 14px; margin-bottom: 42px; background: var(--pale); }
+.banner .button { flex-shrink: 0; }
+.auth-wrap { display: grid; place-items: center; min-height: 66vh; padding-block: 40px; }
+.auth { width: min(100%, 470px); padding: clamp(20px, 5vw, 40px); border: 1px solid var(--line); background: white; border-radius: 20px; }
+.auth-links { justify-content: flex-start; margin-bottom: 20px; }
+.auth h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 12px; }
+.form-intro, .hint, dt { color: var(--muted); }
+.auth form { display: grid; gap: 14px; }
+label { display: grid; gap: 5px; font-weight: 600; }
+input { width: 100%; border: 1px solid #9bb9b4; border-radius: 8px; padding: 10px 12px; color: var(--ink); background: white; }
+.hint { margin: -8px 0 1px; font-size: .9rem; }
+.notice { padding: 10px 12px; border-radius: 8px; background: #fff0ef; color: #8c2528; }
+.profile { max-width: 550px; }
+.profile dl { display: grid; gap: 14px; margin: 18px 0 24px; }
+dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); background: #edf5f3; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding-block: 12px; }
+.foot > a:last-child { text-underline-offset: 4px; }
+
+@media (max-width: 840px) {
+  .hero { grid-template-columns: 1fr 43%; }
+  .hero-copy { padding: 32px; }
+}
+
+@media (max-width: 660px) {
+  .wrap { width: calc(100% - 32px); }
+  .top { gap: 10px; flex-wrap: wrap; padding-block: 12px; }
+  nav { order: 1; width: 100%; justify-content: space-between; gap: 14px; }
+  .hero { display: flex; flex-direction: column; margin-top: 20px; }
+  .hero-copy { align-self: stretch; padding: 26px 20px; }
+  .hero-photo { height: 250px; min-height: 0; }
+  .cards, .cards.contacts { grid-template-columns: 1fr; }
+  .section { margin-block: 32px 38px; }
+  .banner { flex-direction: column; align-items: start; }
+  .inner { padding-top: 38px; }
+}
+</style>
+
+</head>
+<body>
+<header class="header">
+<div class="wrap top">
+<a class="brand" href="index.html" aria-label="Дента, главная">
+<svg width="26" height="28" viewBox="0 0 32 34" fill="none" aria-hidden="true">
+<path d="M16 5c-3-3-10-4-12 2-2 5 1 8 2 12 1 5 2 11 5 11 3 0 2-10 5-10s2 10 5 10c3 0 4-6 5-11 1-4 4-7 2-12-2-6-9-5-12-2Zm0 0 4 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span>Дента</span>
+</a>
+<nav aria-label="Основное меню">
+<a href="index.html">Главная</a>
+<a href="services.html">Услуги</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+<a class="button outline small" href="#profile" aria-current="page">Личный кабинет</a>
+</div>
+</header>
+<main>
+    <div class="wrap auth-wrap" id="auth-view">
+      <section class="auth">
+        <nav class="auth-links" aria-label="Вход и регистрация">
+          <a id="login-link" href="#login">Вход</a>
+          <a id="register-link" href="#register">Регистрация</a>
+        </nav>
+        <h1 id="form-title" tabindex="-1">Вход в аккаунт</h1>
+        <p class="form-intro">Данные сбросятся при обновлении страницы.</p>
+        <p class="notice" role="alert" id="auth-error" hidden></p>
+        <noscript><p>Для формы нужно включить JavaScript в браузере.</p></noscript>
+        <form id="auth-form" autocomplete="off">
+          <label id="name-row" hidden>Имя
+            <input id="viewer-name" maxlength="60" autocomplete="off">
+          </label>
+          <label>Электронная почта
+            <input type="email" id="viewer-email" maxlength="120" autocomplete="off" required>
+          </label>
+          <label>Пароль
+            <input type="password" id="viewer-password" maxlength="128" autocomplete="off" required>
+          </label>
+          <p class="hint" id="password-hint" hidden>Минимум 8 символов.</p>
+          <button type="submit" class="button" id="auth-submit" disabled>Войти</button>
+        </form>
+      </section>
+    </div>
+    <div id="member-view" hidden>
+<div class="wrap inner">
+<p class="eyebrow">Личный кабинет</p>
+<h1 id="greeting" tabindex="-1">Личный кабинет</h1>
+<p class="intro">Здесь можно посмотреть данные своего аккаунта.</p>
+<div class="section">
+<article class="card profile">
+<h2>Ваш профиль</h2>
+<dl>
+<div>
+<dt>Имя</dt>
+<dd id="profile-name"></dd>
+</div>
+<div>
+<dt>Электронная почта</dt>
+<dd id="profile-email"></dd>
+</div>
+</dl>
+<button type="button" class="button outline" id="logout">Выйти из аккаунта</button>
+</article>
+</div>
+</div>
+    </div>
+</main>
+<footer>
+<div class="wrap foot">
+<a class="brand" href="index.html">
+<svg width="26" height="28" viewBox="0 0 32 34" fill="none" aria-hidden="true">
+<path d="M16 5c-3-3-10-4-12 2-2 5 1 8 2 12 1 5 2 11 5 11 3 0 2-10 5-10s2 10 5 10c3 0 4-6 5-11 1-4 4-7 2-12-2-6-9-5-12-2Zm0 0 4 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span>Дента</span>
+</a>
+<span>Учебный сайт стоматологии</span>
+<a href="contacts.html">Контакты</a>
+</div>
+</footer>
+<script>
+const authView = document.querySelector("#auth-view");
+const memberView = document.querySelector("#member-view");
+const form = document.querySelector("#auth-form");
+const formTitle = document.querySelector("#form-title");
+const submit = document.querySelector("#auth-submit");
+const notice = document.querySelector("#auth-error");
+const nameField = document.querySelector("#viewer-name");
+const emailField = document.querySelector("#viewer-email");
+const passwordField = document.querySelector("#viewer-password");
+const nameRow = document.querySelector("#name-row");
+const passwordHint = document.querySelector("#password-hint");
+const loginLink = document.querySelector("#login-link");
+const registerLink = document.querySelector("#register-link");
+const greeting = document.querySelector("#greeting");
+const profileName = document.querySelector("#profile-name");
+const profileEmail = document.querySelector("#profile-email");
+
+let account = null;
+let signedIn = false;
+
+function showNotice(message = "") {
+  notice.textContent = message;
+  notice.hidden = !message;
+}
+
+function showPage() {
+  authView.hidden = signedIn;
+  memberView.hidden = !signedIn;
+  greeting.textContent = signedIn ? "Здравствуйте, " + account.name + "!" : "Личный кабинет";
+  profileName.textContent = signedIn ? account.name : "";
+  profileEmail.textContent = signedIn ? account.email : "";
+
+  const registering = location.hash === "#register";
+  formTitle.textContent = registering ? "Регистрация" : "Вход в аккаунт";
+  submit.textContent = registering ? "Зарегистрироваться" : "Войти";
+  nameRow.hidden = !registering;
+  nameField.required = registering;
+  passwordField.minLength = registering ? 8 : 1;
+  passwordHint.hidden = !registering;
+  loginLink.setAttribute("aria-current", registering ? "false" : "page");
+  registerLink.setAttribute("aria-current", registering ? "page" : "false");
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = nameField.value.trim();
+  const email = emailField.value.trim().toLowerCase();
+  const password = passwordField.value;
+
+  if (location.hash === "#register") {
+    if (!name) {
+      showNotice("Введите имя.");
+      nameField.focus();
+      return;
+    }
+    account = { name, email, password };
+  } else if (!account || email !== account.email || password !== account.password) {
+    showNotice(account ? "Проверьте почту и пароль." : "Сначала зарегистрируйтесь в этой вкладке.");
+    passwordField.value = "";
+    return;
+  }
+
+  signedIn = true;
+  form.reset();
+  showNotice();
+  location.hash = "profile";
+  showPage();
+  greeting.focus();
+});
+
+document.querySelector("#logout").addEventListener("click", () => {
+  signedIn = false;
+  location.hash = "login";
+  showPage();
+  formTitle.focus();
+});
+
+window.addEventListener("hashchange", () => {
+  form.reset();
+  showNotice();
+  showPage();
+});
+
+window.addEventListener("pagehide", () => {
+  account = null;
+  signedIn = false;
+  form.reset();
+  showNotice();
+  showPage();
+});
+
+showPage();
+submit.disabled = false;
+
+</script>
+</body>
+</html>
